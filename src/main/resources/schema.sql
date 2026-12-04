@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS mouse_cafe CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+USE mouse_cafe;
+CREATE TABLE IF NOT EXISTS cafe_users (
+id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(24) NOT NULL, normalized_name VARCHAR(72) NOT NULL UNIQUE, password_hash VARCHAR(100) NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS cafe_progress (
+user_id BIGINT PRIMARY KEY, payload JSON NOT NULL,
+FOREIGN KEY (user_id) REFERENCES cafe_users(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS business_events (
+user_id BIGINT NOT NULL, day_number INT NOT NULL, event_id VARCHAR(32) NOT NULL,
+reason VARCHAR(200) NOT NULL, fallback_used BOOLEAN NOT NULL,
+PRIMARY KEY(user_id,day_number), FOREIGN KEY (user_id) REFERENCES cafe_users(id)
+) ENGINE=InnoDB;

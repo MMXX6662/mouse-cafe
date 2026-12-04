@@ -1,0 +1,29 @@
+#operation-hud {
+    position: absolute;
+    left: 3%;
+    top: 23%;
+    bottom: auto;
+    max-width: 45%;
+    display: grid;
+    gap: 3px;
+    padding: 6px 10px;
+    border: 1px solid #b58b54;
+    border-radius: 8px;
+    background: #382719e8;
+    color: #ffe9c5;
+    font:
+        12px "Microsoft YaHei",
+        sans-serif;
+    pointer-events: none;
+}
+.operation-dialog p {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+.operation-dialog button {
+    margin: 6px;
+}
+
+#operation-hud[hidden] {
+    display: none !important;
+}

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mousecafe.mapper.OperationMapper">
+    <insert id="initializeWallet">
+        INSERT IGNORE INTO player_wallet (user_id, coins) VALUES (#{userId}, #{coins})
+    </insert>
+    <select id="findCoins" resultType="long">
+        SELECT coins FROM player_wallet WHERE user_id = #{userId}
+    </select>
+    <update id="saveCoins">
+        UPDATE player_wallet SET coins = #{coins} WHERE user_id = #{userId}
+    </update>
+    <insert id="addRecipes">
+        INSERT IGNORE INTO player_recipe (user_id, recipe_id) VALUES
+        <foreach collection="ids" item="id" separator=",">
+            (#{userId}, #{id})
+        </foreach>
+    </insert>
+    <select id="findRecipes" resultType="string">
+        SELECT recipe_id FROM player_recipe WHERE user_id = #{userId}
+    </select>
+    <insert id="addBranches">
+        INSERT IGNORE INTO player_branch_access (user_id, branch_id) VALUES
+        <foreach collection="ids" item="id" separator=",">
+            (#{userId}, #{id})
+        </foreach>
+    </insert>
+    <select id="findBranches" resultType="string">
+        SELECT branch_id FROM player_branch_access WHERE user_id = #{userId}
+    </select>
+    <select id="findBranch" resultType="com.mousecafe.persistence.PersistenceRows$BranchRow">
+        SELECT runtime, day_number, phase, elapsed_ms, supply_day FROM branch_operation
+        WHERE user_id = #{userId} AND branch_id = #{branchId}
+    </select>
+    <insert id="insertBranch">
+        INSERT INTO branch_operation (user_id, branch_id, day_number, phase, elapsed_ms, supply_day,
+            runtime)
+        VALUES (#{userId}, #{branchId}, #{state.dayNumber}, #{state.phase}, #{state.elapsedMs},
+            #{state.supplyDay}, #{state.runtime})
+    </insert>
+    <update id="saveBranch">
+        UPDATE branch_operation SET day_number = #{state.dayNumber}, phase = #{state.phase},
+            elapsed_ms = #{state.elapsedMs}, supply_day = #{state.supplyDay}, runtime = #{state.runtime}
+        WHERE user_id = #{userId} AND branch_id = #{branchId}
+    </update>
+    <select id="findWarehouse" resultType="com.mousecafe.persistence.PersistenceRows$WarehouseRow">
+        SELECT material, amount FROM branch_warehouse WHERE user_id = #{userId} AND branch_id =
+            #{branchId}
+    </select>
+    <select id="findStocks" resultType="com.mousecafe.persistence.PersistenceRows$StockRow">
+        SELECT material, level, amount, capacity FROM branch_device_stock WHERE user_id = #{userId} AND
+            branch_id = #{branchId}
+    </select>
+    <select id="findEquipment" resultType="string">
+        SELECT equipment_id FROM branch_equipment WHERE user_id = #{userId} AND branch_id = #{branchId}
+    </select>
+    <select id="findPackages" resultType="com.mousecafe.persistence.PersistenceRows$PackageRow">
+        SELECT location, material, amount, x, y FROM branch_material_package
+        WHERE user_id = #{userId} AND branch_id = #{branchId}
+    </select>
+    <insert id="saveWarehouse">
+        INSERT INTO branch_warehouse (user_id, branch_id, material, amount, capacity) VALUES
+        <foreach collection="rows" item="row" separator=",">
+            (#{userId}, #{branchId}, #{row.material}, #{row.amount}, #{capacity})
+        </foreach>
+        ON DUPLICATE KEY UPDATE amount = VALUES(amount)
+    </insert>
+    <insert id="saveStocks">
+        INSERT INTO branch_device_stock (user_id, branch_id, material, level, amount, capacity) VALUES
+        <foreach collection="rows" item="row" separator=",">
+            (#{userId}, #{branchId}, #{row.material}, #{row.level}, #{row.amount}, #{row.capacity})
+        </foreach>
+        ON DUPLICATE KEY UPDATE level = VALUES(level), amount = VALUES(amount), capacity =
+            VALUES(capacity)
+    </insert>
+    <delete id="deletePackages">
+        DELETE FROM branch_material_package WHERE user_id = #{userId} AND branch_id = #{branchId}
+    </delete>
+    <insert id="insertPackage">
+        INSERT INTO branch_material_package (user_id, branch_id, location, material, amount, x, y)
+        VALUES (#{userId}, #{branchId}, #{pack.location}, #{pack.material}, #{pack.amount}, #{pack.x},
+            #{pack.y})
+    </insert>
+    <insert id="addEquipment">
+        INSERT IGNORE INTO branch_equipment (user_id, branch_id, equipment_id) VALUES
+        <foreach collection="ids" item="id" separator=",">
+            (#{userId}, #{branchId}, #{id})
+        </foreach>
+    </insert>
+    <select id="findReceipt" resultType="com.mousecafe.persistence.PersistenceRows$ReceiptRow">
+        SELECT signature, response FROM operation_receipt WHERE user_id = #{userId} AND request_id =
+            #{requestId}
+    </select>
+    <insert id="insertReceipt">
+        INSERT INTO operation_receipt (user_id, request_id, signature, response)
+        VALUES (#{userId}, #{requestId}, #{signature}, #{response})
+    </insert>
+    <insert id="recordDay">
+        INSERT IGNORE INTO branch_daily_record (user_id, branch_id, day_number, revenue,
+            completed_orders, failed_orders)
+        VALUES (#{userId}, #{branchId}, #{day}, #{record.revenue}, #{record.completedOrders},
+            #{record.failedOrders})
+    </insert>
+</mapper>

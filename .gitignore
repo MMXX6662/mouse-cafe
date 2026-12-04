@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+data/
+*.mv.db
+*.trace.db
+*.log
+
+*.jar
+*.war
+*.zip
+*.tmp
+.env

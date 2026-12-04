@@ -1,0 +1,266 @@
+* {
+    box-sizing: border-box;
+}
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+body {
+    background: #172321;
+    color: #f0eddb;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    display: grid;
+    place-items: center;
+}
+.stage {
+    position: relative;
+    width: min(100vw, 177.77778vh);
+    height: min(56.25vw, 100vh);
+    container-type: inline-size;
+    overflow: hidden;
+}
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+canvas:focus-visible {
+    outline: 2px solid #dacd91;
+    outline-offset: -2px;
+}
+.wallet {
+    position: absolute;
+    top: 3%;
+    left: 3%;
+    display: flex;
+    gap: 0.8cqw;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 28%;
+    font-size: 1cqw;
+}
+.brand {
+    width: 100%;
+    letter-spacing: 0.12em;
+    font-size: 1.55cqw;
+    color: #d4d8c0;
+}
+.brand small {
+    font-size: 0.8cqw;
+    opacity: 0.6;
+}
+.wallet strong {
+    padding: 0.55cqw 1cqw;
+    background: #f2eedb;
+    color: #344139;
+    border-radius: 2cqw;
+    font-size: 2cqw;
+    min-width: 8cqw;
+}
+.wallet strong small {
+    font-size: 0.9cqw;
+}
+.coin {
+    color: #b08b46;
+    font-size: 1.5cqw;
+}
+.wallet > span:last-of-type {
+    color: #b9c7b7;
+}
+.wallet button {
+    font-size: 0.85cqw;
+    padding: 0.45cqw 0.65cqw;
+    border: 1px solid #73867a;
+    background: #273b34;
+    color: #d7dfca;
+    border-radius: 0.5cqw;
+    cursor: pointer;
+}
+.order-hud {
+    position: absolute;
+    right: 3%;
+    top: 3%;
+    width: 20%;
+    font-size: 1cqw;
+}
+.order-heading {
+    display: flex;
+    justify-content: space-between;
+    color: #d5dbc6;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5cqw;
+}
+.order {
+    padding: 0.7cqw 1cqw;
+    background: #ecebdbee;
+    color: #35473b;
+    border-radius: 0.6cqw;
+    margin-bottom: 0.5cqw;
+    border-left: 0.3cqw solid #a8b489;
+}
+.order b {
+    font-size: 1.15cqw;
+}
+.order small {
+    display: block;
+    font-size: 0.8cqw;
+    line-height: 1.7;
+}
+.order .time {
+    font-size: 0.8cqw;
+    margin-top: 0.3cqw;
+}
+progress {
+    display: block;
+    width: 100%;
+    height: 0.35cqw;
+    margin-top: 0.35cqw;
+    accent-color: #738e67;
+}
+#toast {
+    position: absolute;
+    top: 26%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.65cqw 1.3cqw;
+    background: #203a32ed;
+    border: 1px solid #758e77;
+    color: #eef1d5;
+    border-radius: 0.6cqw;
+    font-size: 1cqw;
+    max-width: 52%;
+    text-align: center;
+    pointer-events: none;
+}
+#toast:empty,
+#interaction:empty {
+    display: none;
+}
+#interaction {
+    position: absolute;
+    bottom: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #eef0dce8;
+    color: #2e4938;
+    padding: 0.7cqw 1.3cqw;
+    border-radius: 2cqw;
+    font-size: 1cqw;
+    white-space: nowrap;
+}
+.bottom-hud {
+    position: absolute;
+    bottom: 2%;
+    left: 3%;
+    right: 3%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85cqw;
+    color: #b6c6b4;
+}
+.bottom-hud b {
+    color: #f0e4b9;
+}
+dialog {
+    border: 1px solid #899b7a;
+    border-radius: 14px;
+    background: #eeefde;
+    color: #34473a;
+    padding: 30px;
+    min-width: 300px;
+    line-height: 1.8;
+}
+dialog::backdrop {
+    background: #12221bbd;
+}
+dialog p {
+    white-space: pre-line;
+}
+dialog button {
+    background: #3f6247;
+    color: #fff;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+button:disabled {
+    opacity: 0.4;
+}
+
+[hidden] {
+    display: none !important;
+}
+body {
+    background: #21170f;
+}
+.brand {
+    color: #ffe4b5;
+}
+.wallet > span:last-of-type {
+    color: #f5d5a0;
+}
+.wallet button {
+    background: #593a27;
+    border-color: #b68a52;
+}
+.bottom-hud {
+    color: #fce8c7;
+    text-shadow: 0 1px 3px #000;
+}
+.order-heading {
+    color: #ffe4b5;
+}
+.order {
+    background: #fff0d8ef;
+    color: #5a3824;
+    border-color: #bb8a48;
+}
+#toast {
+    background: #513421ef;
+    color: #ffeac7;
+    border-color: #bd925f;
+}
+#comic-entry {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: #20170f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#story-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+}
+#story-controls {
+    position: absolute;
+    inset: auto 2% 3%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+#story-controls button,
+#load-retry {
+    pointer-events: auto;
+    background: #fff0d9ee;
+    color: #4d2e1b;
+    border: 1px solid #bd8c50;
+    border-radius: 8px;
+    padding: 0.8cqw 1.5cqw;
+    font: inherit;
+    font-size: 1.2cqw;
+    cursor: pointer;
+}
+#load-status {
+    font-size: 1.5cqw;
+    text-align: center;
+    padding: 3cqw;
+}

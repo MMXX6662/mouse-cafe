@@ -1,0 +1,330 @@
+.map-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff0d2;
+}
+.world-map {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    border: 8px solid #8d6137;
+    border-radius: 18px;
+    box-shadow:
+        0 7px #49321f,
+        0 16px 40px #150c0870;
+    isolation: isolate;
+}
+.map-base {
+    display: block;
+    width: 100%;
+    border-radius: 9px;
+}
+.branch-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 17%;
+    height: 24%;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: #422a18;
+    padding: 0;
+    filter: drop-shadow(0 3px 2px #38251155);
+}
+.building {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s;
+}
+.branch-node:hover .building {
+    transform: scale(1.07);
+}
+.branch-node > span {
+    position: absolute;
+    top: 86%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-weight: bold;
+    font-size: clamp(10px, 1.3vw, 17px);
+    padding: 4px 9px;
+    background: #fff0cc;
+    border: 2px solid #90683e;
+    border-radius: 5px;
+}
+.branch-node.locked .building {
+    filter: saturate(0.2) brightness(0.8);
+}
+.branch-status {
+    position: absolute;
+    width: 32%;
+    height: 42%;
+    object-fit: contain;
+    right: 0;
+    bottom: 0;
+}
+.current-marker {
+    position: absolute;
+    width: 28%;
+    height: 42%;
+    object-fit: contain;
+    top: -23%;
+    left: 37%;
+}
+.start-here {
+    position: absolute;
+    bottom: 105%;
+    left: 10%;
+    width: 80%;
+    background: #fff0cc;
+    padding: 4px;
+    animation: map-breathe 2s ease-in-out infinite;
+}
+.available .building {
+    animation: map-breathe 2s ease-in-out infinite;
+}
+.map-help {
+    text-align: center;
+    color: #ffe7be;
+}
+.branch-card {
+    text-align: center;
+}
+.branch-card > img {
+    height: 150px;
+    max-width: 100%;
+    object-fit: contain;
+}
+.branch-card dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.branch-card dl div {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #c5a470;
+    padding: 6px;
+}
+.branch-card dd {
+    margin: 0;
+}
+.branch-card form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.branch-card .form-error {
+    flex-basis: 100%;
+}
+#branch-label {
+    position: absolute;
+    left: 15px;
+    bottom: 12px;
+    background: #f5dfb7;
+    color: #50351f;
+    padding: 5px 12px;
+    pointer-events: none;
+    z-index: 2;
+}
+@keyframes map-breathe {
+    50% {
+        scale: 1.04;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .available .building,
+    .start-here {
+        animation: none;
+    }
+}
+@media (max-width: 600px) {
+    .world-map {
+        border-width: 4px;
+    }
+    .branch-node > span {
+        padding: 2px 3px;
+    }
+    .map-heading h2 {
+        font-size: 23px;
+    }
+}
+.world-map {
+    max-width: min(1100px, calc((100vh - 250px) * 1.777));
+}
+.map-heading {
+    max-width: min(1100px, calc((100vh - 250px) * 1.777));
+    margin: auto;
+}
+@media (max-height: 500px) {
+    .world-map,
+    .map-heading {
+        max-width: 800px;
+    }
+}
+#branch-label {
+    bottom: 52px;
+}
+
+.branch-node {
+    font-family: inherit;
+}
+.branch-card .muted {
+    font-size: 13px;
+}
+/* The map is the full viewport scene; HUD controls float above the artwork. */
+.world-map-screen {
+    background: #645137;
+    overflow: hidden;
+}
+.world-map-screen .menu-atmosphere {
+    display: none;
+}
+.world-map-screen .menu-content.wide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    animation: none;
+}
+.world-map-screen .world-map {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100vw, calc(100dvh * 1.777));
+    height: auto;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: translate(-50%, -50%);
+}
+.world-map-screen .map-base {
+    border-radius: 0;
+    width: 100%;
+    height: auto;
+}
+.world-map-screen .menu-top,
+.world-map-screen .menu-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    pointer-events: none;
+    color: #fff0d2;
+    text-shadow: 0 2px 3px #241b12;
+}
+.world-map-screen .menu-top {
+    top: 0;
+    background: linear-gradient(#24180ec9, transparent);
+}
+.world-map-screen .menu-footer {
+    bottom: 0;
+    background: linear-gradient(transparent, #24180ed9);
+}
+.world-map-screen .menu-top a,
+.world-map-screen .menu-footer button {
+    pointer-events: auto;
+    background: #4b321de8;
+    border: 1px solid #c5a36b;
+    border-radius: 7px;
+    padding: 9px 14px;
+}
+.world-map-screen .account-badge {
+    background: #4b321de8;
+    color: #fff0d2;
+}
+.world-map-screen .map-heading {
+    position: absolute;
+    z-index: 3;
+    top: 80px;
+    left: 4.5vw;
+    right: 4.5vw;
+    max-width: none;
+    pointer-events: none;
+    text-shadow: 0 2px 4px #201409;
+}
+.world-map-screen .map-heading h2,
+.world-map-screen .map-heading p {
+    background: #4b321dd9;
+    border: 1px solid #c5a36b;
+    border-radius: 8px;
+    padding: 9px 15px;
+    margin: 0;
+}
+.world-map-screen .map-help {
+    position: absolute;
+    bottom: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    background: #4b321dd9;
+    border-radius: 20px;
+    padding: 7px 18px;
+    pointer-events: none;
+}
+.world-map-screen .branch-node {
+    width: 10%;
+    height: 15%;
+    transition: filter 0.18s;
+}
+.world-map-screen .branch-node:focus-visible .building,
+.world-map-screen .branch-node:hover .building {
+    transform: translateY(-3px) scale(1.06);
+    filter: drop-shadow(0 0 6px #ffe1a3);
+}
+.world-map-screen .branch-node > span {
+    font-size: clamp(10px, 1.1vw, 16px);
+    top: 90%;
+}
+.world-map-screen .branch-node:active .building {
+    transform: scale(0.97);
+}
+.menu-dialog:has(.branch-card) {
+    animation: branch-card-in 0.18s ease-out;
+}
+@keyframes branch-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+/* Portrait keeps the entire wide map reachable without cropping away branches. */
+@media (max-aspect-ratio: 4/3) {
+    .world-map-screen .menu-content.wide {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+    .world-map-screen .world-map {
+        left: 0;
+        transform: translateY(-50%);
+        width: max(100vw, calc(100dvh * 1.777));
+    }
+    .world-map-screen .map-heading {
+        position: fixed;
+    }
+    .world-map-screen .map-help {
+        position: fixed;
+        white-space: nowrap;
+    }
+    .world-map-screen .branch-node > span {
+        font-size: 13px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .world-map-screen .branch-node,
+    .menu-dialog:has(.branch-card) {
+        animation: none;
+        transition: none;
+    }
+}

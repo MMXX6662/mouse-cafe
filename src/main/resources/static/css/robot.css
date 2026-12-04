@@ -1,0 +1,18 @@
+#robot-debug {
+    position: absolute;
+    left: 20px;
+    top: 160px;
+    width: min(420px, 85vw);
+    max-height: 55vh;
+    overflow: auto;
+    margin: 0;
+    padding: 16px;
+    color: #fff6dc;
+    background: rgba(35, 26, 20, 0.94);
+    border: 2px solid #be945a;
+    border-radius: 8px;
+    font: 12px/1.55 monospace;
+    white-space: pre-wrap;
+    z-index: 8;
+    pointer-events: auto;
+}

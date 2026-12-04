@@ -1,0 +1,33 @@
+name: mouse-cafe
+services:
+  db:
+    image: mysql:8.4
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_bin"]
+    environment:
+      MYSQL_DATABASE: mouse_cafe
+      MYSQL_USER: mousecafe
+      MYSQL_PASSWORD: ${CAFE_DB_PASSWORD:?Run start.cmd first}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - saves:/var/lib/mysql
+      - ./src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./src/main/resources/db/migrate-v0.9.sql:/docker-entrypoint-initdb.d/02-v09.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -umousecafe mouse_cafe -e 'SELECT 1 FROM player_branch_access LIMIT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MYSQL_URL: "jdbc:mysql://db:3306/mouse_cafe?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&sslMode=DISABLED"
+      MYSQL_USER: mousecafe
+      MYSQL_PASSWORD: ${CAFE_DB_PASSWORD:?Run start.cmd first}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+    ports:
+      - "127.0.0.1:18080:8080"
+volumes:
+  saves:

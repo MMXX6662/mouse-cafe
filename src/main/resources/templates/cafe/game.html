@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="app-version" th:content="${appVersion}" />
+        <title th:text="'MouseCafe v' + ${appVersion}">MouseCafe</title>
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" th:href="@{/css/cafe.css(v=${appVersion})}" />
+        <link rel="stylesheet" th:href="@{/css/menu.css(v=${appVersion})}" />
+        <link rel="stylesheet" th:href="@{/css/shop.css(v=${appVersion})}" />
+        <link rel="stylesheet" href="/css/world-map.css?v=0.7-world-1" />
+        <link rel="stylesheet" th:href="@{/css/robot.css(v=${appVersion})}" />
+        <link rel="stylesheet" th:href="@{/css/operations.css(v=${appVersion})}" />
+    </head>
+    <body>
+        <p id="startup-status" role="status">
+            正在启动鼠鼠咖啡厅… 若长时间无响应，请确认服务与网络连接后刷新。
+        </p>
+        <div id="menu"></div>
+        <main class="stage" hidden>
+            <canvas
+                id="game"
+                width="1280"
+                height="720"
+                tabindex="0"
+                aria-label="横版咖啡工坊，A D 移动，Space 跳跃，E 交互"
+                >请使用支持 Canvas 的浏览器。</canvas
+            >
+            <div class="wallet">
+                <span class="brand">鼠鼠咖啡厅 <small th:text="'v' + ${appVersion}"></small></span
+                ><strong
+                    ><span class="coin">●</span> <b id="money">0</b> <small>今日收入</small></strong
+                ><span id="day">第 1 天</span><span>当前金币：<b id="total-money">0</b></span
+                ><button id="game-shop">商店</button><button id="pause-button">暂停</button
+                ><button id="end-day">结束营业</button>
+            </div>
+            <div class="order-hud" aria-label="当前订单">
+                <div class="order-heading"> 窗口订单 <span id="order-count">0 / 1</span> </div>
+                <div id="orders"></div>
+            </div>
+            <div id="toast" role="status" aria-live="polite"></div>
+            <div id="interaction"></div>
+            <div class="bottom-hud">
+                <span>A / D 跑动　 SPACE 跳跃　 E 交互</span
+                ><span>手中：<b id="held">空手</b></span>
+            </div>
+            <section hidden id="comic-entry" aria-label="开场漫画">
+                <p id="load-status" role="status">正在准备咖啡店…</p>
+                <button id="load-retry" hidden>重新加载</button
+                ><img id="story-image" hidden alt="背景故事" />
+                <div id="story-controls" hidden>
+                    <button id="story-skip">跳过剧情</button
+                    ><button id="story-next">单击继续</button>
+                </div>
+            </section>
+            <dialog id="settlement">
+                <small>鼠鼠打烊了</small>
+                <h2>今日营业结算</h2>
+                <p id="summary"></p>
+                <button id="retry-settle" hidden>重试结算</button
+                ><button id="restart">确认结算，进入次日准备</button
+                ><button id="settlement-menu">返回主菜单</button>
+            </dialog>
+            <noscript>请启用 JavaScript。</noscript>
+        </main>
+        <section id="shop-stage" class="stage" hidden>
+            <canvas
+                id="shop-canvas"
+                width="1280"
+                height="720"
+                tabindex="0"
+                aria-label="商店场景，A D 移动，E 交互"
+            ></canvas>
+            <div class="shop-toolbar">
+                <b>流动商店</b><button id="shop-collection">皮肤收藏</button
+                ><button id="shop-cafe">世界地图</button><button id="shop-home">返回首页</button>
+            </div>
+            <div id="shop-prompt"></div>
+            <div class="bottom-hud">A / D 移动　 E 交互</div>
+        </section>
+        <script type="importmap" th:utext="${moduleImportMap}"></script>
+        <script type="module" th:src="@{/js/menu/Bootstrap.js(v=${appVersion})}"></script>
+    </body>
+</html>

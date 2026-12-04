@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mousecafe.mapper.BusinessEventMapper">
+    <select id="acquireLock" resultType="int" useCache="false" flushCache="true">
+        SELECT GET_LOCK(#{lockName}, 12)
+    </select>
+    <select id="releaseLock" resultType="int" useCache="false" flushCache="true">
+        SELECT RELEASE_LOCK(#{lockName})
+    </select>
+    <select id="find" resultType="com.mousecafe.persistence.PersistenceRows$EventRow">
+        SELECT event_id, reason, fallback_used FROM business_events
+        WHERE user_id = #{userId} AND day_number = #{day} AND branch_id = #{branchId}
+    </select>
+    <insert id="reserve">
+        INSERT INTO business_events (user_id, day_number, event_id, reason, fallback_used, branch_id)
+        VALUES (#{userId}, #{day}, #{eventId}, #{reason}, TRUE, #{branchId})
+    </insert>
+    <update id="selectEvent">
+        UPDATE business_events SET event_id = #{eventId}, reason = #{reason}, fallback_used = FALSE
+        WHERE user_id = #{userId} AND day_number = #{day} AND branch_id = #{branchId}
+    </update>
+</mapper>

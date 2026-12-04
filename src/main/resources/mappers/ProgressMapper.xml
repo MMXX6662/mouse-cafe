@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mousecafe.mapper.ProgressMapper">
+    <!-- The first write takes an exclusive lock, avoiding shared-to-exclusive lock upgrades. -->
+    <insert id="ensureAndLock">
+        INSERT INTO cafe_progress (user_id, payload) VALUES (#{userId}, #{payload})
+        ON DUPLICATE KEY UPDATE user_id = user_id
+    </insert>
+    <select id="lockPayload" resultType="string" useCache="false" flushCache="true">
+        SELECT payload FROM cafe_progress WHERE user_id = #{userId} FOR UPDATE
+    </select>
+    <update id="save">
+        UPDATE cafe_progress SET payload = #{payload} WHERE user_id = #{userId}
+    </update>
+</mapper>
